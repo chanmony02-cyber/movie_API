@@ -1,0 +1,62 @@
+The API structure is now set up with the following features:
+
++Authentication (/api/auth/):
+Register with email verification
+Login with JWT
+Password reset
+Admin can disable users
+User types (basic/pro)
+
++Subscription (/api/subscriptions/):
+Stripe and PayPal integration
+Subscription management
+Payment history
+
+
++Movies (/api/movies/):
+Movie listing with category support
+User-specific features (favorites, watch history)
+Basic/Pro user limitations
+Movie recommendations (Pro users only)
+
+
++Categories (/api/categories/):
+Movie categorization
+Category-based movie listing
+
+
+
+======================================================================
+
+Authentication:
+POST /api/auth/register/ - Register new user
+POST /api/auth/verify-email/ - Verify email address
+POST /api/auth/login/ - Login user
+POST /api/auth/forgot-password/ - Request password reset
+POST /api/auth/reset-password/ - Reset password
+POST /api/auth/{user_id}/toggle-disable/ - Admin only: disable/enable user
+
+
+Subscription:
+POST /api/subscriptions/create-subscription/ - Create new subscription
+POST /api/subscriptions/cancel-subscription/ - Cancel subscription
+GET /api/subscriptions/ - Get subscription details
+
+
+
+Movies:
+GET /api/movies/ - List movies (limited for basic users)
+POST /api/movies/{id}/mark-watched/ - Mark movie as watched
+POST /api/movies/{id}/toggle-favorite/ - Toggle favorite status
+GET /api/movies/recommended/ - Get recommended movies (Pro users only)
+
+
+Categories:
+GET /api/categories/ - List all categories
+GET /api/categories/{id}/movies/ - Get movies in category
+
+
+
+User Movies:
+GET /api/user-movies/favorites/ - List user's favorite movies
+GET /api/user-movies/watch-history/ - Get watch history (Pro users only)

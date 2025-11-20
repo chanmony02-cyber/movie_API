@@ -1,0 +1,49 @@
+"""
+URL configuration for movie_app project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.1/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from rest_framework.routers import DefaultRouter
+from movie_api.authentication.views import AuthViewSet
+from movie_api.subscription.views import SubscriptionViewSet
+from movie_api.subscription.views import SubscriptionPlanViewSet
+from movie_api.movies.views import MovieViewSet, MovieCategoryViewSet, UserMovieViewSet
+
+router = DefaultRouter()
+router.register(r'auth', AuthViewSet, basename='auth')
+router.register(r'subscriptions', SubscriptionViewSet, basename='subscription')
+router.register(r'plans', SubscriptionPlanViewSet, basename='plan')
+router.register(r'movies', MovieViewSet, basename='movie')
+router.register(r'categories', MovieCategoryViewSet, basename='category')
+router.register(r'user-movies', UserMovieViewSet, basename='user-movie')
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    # path('', admin.site.urls),
+    path('api/', include(router.urls)),
+    # JWT auth endpoints
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+]
+
+# Serve media files in development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
